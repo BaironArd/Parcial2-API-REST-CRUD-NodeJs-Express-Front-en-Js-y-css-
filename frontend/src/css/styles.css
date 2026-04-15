@@ -1,0 +1,39 @@
+/* Estilos personalizados para la aplicación CRUD de productos */
+
+/* Estilo general del body */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente moderna */
+  background-color: #f8f9fa; /* Fondo gris claro */
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 1200px; /* Ancho máximo para responsividad */
+}
+
+/* Encabezados de tabla */
+.table th {
+  background-color: #007bff; /* Azul Bootstrap */
+  color: white; /* Texto blanco */
+}
+
+/* Botones */
+.btn {
+  margin: 2px; /* Margen pequeño entre botones */
+}
+
+/* Contenido del modal */
+.modal-content {
+  border-radius: 10px; /* Bordes redondeados */
+}
+
+/* Alertas */
+.alert {
+  border-radius: 5px; /* Bordes redondeados */
+}
+
+/* Spinner de carga */
+.spinner-border {
+  width: 3rem; /* Ancho */
+  height: 3rem; /* Alto */
+}

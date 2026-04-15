@@ -1,0 +1,54 @@
+### Autenticación - Login
+POST http://localhost:3000/api/auth
+Content-Type: application/json
+
+{
+  "usuario": "admin",
+  "password": "admin123"
+}
+
+### Obtener todos los productos (requiere token)
+GET http://localhost:3000/api/productos
+Authorization: Bearer {{token}}
+
+### Obtener producto por ID
+GET http://localhost:3000/api/productos/1
+Authorization: Bearer {{token}}
+
+### Crear producto
+POST http://localhost:3000/api/productos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Producto Test",
+  "descripcion": "Descripción del producto",
+  "subcategoria": "categoria1",
+  "precio": 100,
+  "precioxcantidad": 500,
+  "estado": "activo"
+}
+
+### Actualizar producto
+PUT http://localhost:3000/api/productos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Producto Actualizado",
+  "descripcion": "Descripción actualizada",
+  "subcategoria": "categoria1",
+  "precio": 150,
+  "precioxcantidad": 600,
+  "estado": "activo"
+}
+
+### Eliminar producto
+DELETE http://localhost:3000/api/productos/1
+Authorization: Bearer {{token}}
+
+### Health check
+GET http://localhost:3000/health
+
+### Documentación Swagger
+GET http://localhost:3000/api-docs

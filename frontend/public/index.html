@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Productos</title>
+  <!-- Bootstrap CSS para estilos responsivos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="../src/css/styles.css">
+</head>
+<body>
+  <!-- Sección de login -->
+  <div id="login-section" class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <h2 class="text-center">Iniciar Sesión</h2>
+        <!-- Formulario de login -->
+        <form id="login-form">
+          <div class="mb-3">
+            <label for="usuario" class="form-label">Usuario</label>
+            <input type="text" class="form-control" id="usuario" required>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Iniciar Sesión</button>
+        </form>
+        <!-- Mensaje de error para login -->
+        <div id="login-error" class="alert alert-danger mt-3" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección de productos (oculta por defecto) -->
+  <div id="products-section" class="container mt-5" style="display: none;">
+    <!-- Header con título y botón de logout -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>Productos</h2>
+      <button id="logout-btn" class="btn btn-secondary">Cerrar Sesión</button>
+    </div>
+
+    <!-- Botón para crear producto -->
+    <div class="mb-3">
+      <button id="create-btn" class="btn btn-success">Crear Producto</button>
+    </div>
+
+    <!-- Filtros de búsqueda -->
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <input type="text" id="search-nombre" class="form-control" placeholder="Buscar por nombre">
+      </div>
+      <div class="col-md-3">
+        <select id="filter-subcategoria" class="form-control">
+          <option value="">Todas las subcategorías</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select id="filter-estado" class="form-control">
+          <option value="">Todos los estados</option>
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button id="filter-btn" class="btn btn-primary w-100">Filtrar</button>
+      </div>
+    </div>
+
+    <!-- Indicador de carga -->
+    <div id="loading" class="text-center" style="display: none;">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+
+    <!-- Tabla de productos -->
+    <table class="table table-striped" id="products-table" style="display: none;">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Subcategoría</th>
+          <th>Precio</th>
+          <th>Precio x Cantidad</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="products-tbody"></tbody>
+    </table>
+
+    <!-- Navegación de paginación -->
+    <nav id="pagination-nav" style="display: none;">
+      <ul class="pagination justify-content-center">
+        <li class="page-item" id="prev-page"><a class="page-link" href="#">Anterior</a></li>
+        <li class="page-item disabled"><span class="page-link" id="page-info">Página 1 de 1</span></li>
+        <li class="page-item" id="next-page"><a class="page-link" href="#">Siguiente</a></li>
+      </ul>
+    </nav>
+
+    <!-- Mensaje de error general -->
+    <div id="error-message" class="alert alert-danger" style="display: none;"></div>
+  </div>
+
+  <!-- Modal para crear/editar producto -->
+  <div id="product-modal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-title">Crear Producto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Formulario de producto -->
+          <form id="product-form">
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="nombre" required>
+              <div class="invalid-feedback">Campo obligatorio.</div>
+            </div>
+            <div class="mb-3">
+              <label for="descripcion" class="form-label">Descripción</label>
+              <textarea class="form-control" id="descripcion" required></textarea>
+              <div class="invalid-feedback">Campo obligatorio.</div>
+            </div>
+            <div class="mb-3">
+              <label for="subcategoria" class="form-label">Subcategoría</label>
+              <input type="text" class="form-control" id="subcategoria" required>
+              <div class="invalid-feedback">Campo obligatorio.</div>
+            </div>
+            <div class="mb-3">
+              <label for="precio" class="form-label">Precio</label>
+              <input type="number" class="form-control" id="precio" min="0" step="0.01" required>
+              <div class="invalid-feedback">Debe ser un número positivo.</div>
+            </div>
+            <div class="mb-3">
+              <label for="precioxcantidad" class="form-label">Precio x Cantidad</label>
+              <input type="number" class="form-control" id="precioxcantidad" min="0" step="0.01" required>
+              <div class="invalid-feedback">Debe ser un número positivo.</div>
+            </div>
+            <div class="mb-3">
+              <label for="estado" class="form-label">Estado</label>
+              <select class="form-control" id="estado" required>
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
+              </select>
+              <div class="invalid-feedback">Seleccione un estado.</div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" form="product-form" class="btn btn-primary" id="save-btn">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Script principal de la aplicación -->
+  <script type="module" src="../src/js/main.js"></script>
+</body>
+</html>
